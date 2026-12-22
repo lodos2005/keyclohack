@@ -3,10 +3,10 @@
   "generator": "scripts/playbook-coverage.py",
   "source_of_truth": "reports/cve-matrix.json",
   "inputs": {
-    "matrix_sha256": "11180293bbe23317536739b966a536d30cc036672ba79f66523d69f53f869b23",
-    "playbook_corpus_sha256": "8577bdcd91629059073d31cb2dd526d952652ae52e386fbf1d3ae4a9c5eb1726",
-    "playbook_yaml_files": 382,
-    "compose_files": 382,
+    "matrix_sha256": "53416ea8b4fc554d69a7a0ae340d1a80c1c413604d501bf5a8c26a49edbed114",
+    "playbook_corpus_sha256": "0fa741a7a2947c907af177d44ca5c61a5a658835b81ad464a76b6c7cd82c235f",
+    "playbook_yaml_files": 383,
+    "compose_files": 383,
     "lab_evidence_document": "research/cve/playbook-labs.md",
     "lab_evidence_document_exists": true,
     "harness_result_files": 11,
@@ -27,31 +27,31 @@
     "lab_validation_summary_file": "research/cve/playbook-runs/lab-validation-summary.json"
   },
   "summary": {
-    "matrix_cves": 382,
-    "playbook_folders": 382,
-    "playbooks_found": 382,
-    "compose_files_found": 382,
-    "reproducible_labs": 309,
+    "matrix_cves": 383,
+    "playbook_folders": 383,
+    "playbooks_found": 383,
+    "compose_files_found": 383,
+    "reproducible_labs": 310,
     "non_reproducible_labs": 73,
-    "dedicated_check_rows": 20,
-    "runnable_active_checks": 18,
-    "detection_commands": 382,
-    "runnable_commands": 309,
-    "automated_vulnerable_expectations": 304,
+    "dedicated_check_rows": 21,
+    "runnable_active_checks": 19,
+    "detection_commands": 383,
+    "runnable_commands": 310,
+    "automated_vulnerable_expectations": 305,
     "manual_vulnerable_expectations": 78,
-    "clean_negative_controls": 235,
+    "clean_negative_controls": 236,
     "manual_patched_expectations": 147,
-    "lab_verified_declared": 2,
+    "lab_verified_declared": 3,
     "lab_validated": 5,
     "lab_failed": 0,
     "lab_blocked": 1,
     "lab_validation_stale": 1,
     "lab_validation_status": "5 verified, 0 failed, 1 blocked",
-    "static_checks": 26173,
+    "static_checks": 26244,
     "static_errors": 0,
     "invalid_playbooks": 0,
     "coverage_status": {
-      "runnable": 304,
+      "runnable": 305,
       "runnable_manual": 5,
       "not_reproducible": 73,
       "invalid": 0
@@ -60,13 +60,13 @@
   "access_breakdown": {
     "overall": {
       "unauth": 127,
-      "user": 139,
+      "user": 140,
       "admin": 102,
       "unknown": 14
     },
     "reproducible": {
       "unauth": 102,
-      "user": 118,
+      "user": 119,
       "admin": 89
     },
     "non_reproducible": {
@@ -77,25 +77,25 @@
     },
     "active_checks": {
       "unauth": 12,
-      "user": 6,
+      "user": 7,
       "admin": 2
     },
     "runnable_active_checks": {
       "unauth": 11,
-      "user": 5,
+      "user": 6,
       "admin": 2
     }
   },
   "severity_breakdown": {
     "overall": {
-      "critical": 13,
+      "critical": 14,
       "high": 96,
       "medium": 231,
       "low": 41,
       "info": 1
     },
     "reproducible": {
-      "critical": 6,
+      "critical": 7,
       "high": 74,
       "medium": 189,
       "low": 39,
@@ -103,14 +103,14 @@
     }
   },
   "image_families": {
-    "26.x": 218,
+    "26.x": 219,
     "17.x-25.x": 49,
     "5.x-16.x": 42,
     "unknown": 0
   },
   "version_pins": {
-    "distinct_vulnerable_versions": 74,
-    "distinct_patched_versions": 73,
+    "distinct_vulnerable_versions": 75,
+    "distinct_patched_versions": 74,
     "vulnerable_image": "quay.io/keycloak/keycloak"
   },
   "lab_validation": {
@@ -120,7 +120,7 @@
     "failed": 0,
     "blocked": 1,
     "stale_evidence": 1,
-    "not_validated_reproducible_labs": 304,
+    "not_validated_reproducible_labs": 305,
     "results": [
       {
         "cve": "CVE-2023-0105",
@@ -1027,7 +1027,7 @@
       ]
     },
     "labs_not_validated": {
-      "count": 304,
+      "count": 305,
       "cves": [
         "CVE-2019-3868",
         "CVE-2019-3875",
@@ -1332,7 +1332,8 @@
         "CVE-2026-118947",
         "CVE-2026-118959",
         "CVE-2026-119605",
-        "CVE-2026-125652"
+        "CVE-2026-125652",
+        "CVE-2026-127227"
       ]
     },
     "failed_or_blocked_labs": {
@@ -1343,7 +1344,7 @@
     }
   },
   "static_validation": {
-    "checks_executed": 26173,
+    "checks_executed": 26244,
     "errors": 0,
     "error_details": [],
     "independent_validator": "scripts/validate-playbooks.py"
@@ -27666,6 +27667,80 @@
         "runnable_command": "./bin/keyclohack cve CVE-2026-125652 -u <target> --json --admin-user admin --admin-password admin",
         "active_check": false,
         "negative_control": false,
+        "automated_vulnerable_expectation": true,
+        "lab_validation": "not yet validated",
+        "lab_validation_source": null,
+        "lab_validation_detail": null,
+        "lab_validation_stale": null,
+        "validation_errors": []
+      }
+    },
+    {
+      "cve": "CVE-2026-127227",
+      "title": "Keycloak: identity-brokering account takeover via reusable post-broker-login completion state",
+      "severity": "critical",
+      "access": "user",
+      "matrix": {
+        "category": "takeover",
+        "cvss": 9.6,
+        "in_db": true,
+        "db_effective": true,
+        "dedicated": true,
+        "lab_verified": true,
+        "module": "core-cve-database + core-cve-2026-127227",
+        "affected": "< 26.4.19; >= 26.5.0, < 26.6.10; >= 26.7.0, < 26.8.3"
+      },
+      "playbook": {
+        "exists": true,
+        "parse_error": null,
+        "compose_exists": true,
+        "compose_error": null,
+        "schema_version": 1
+      },
+      "reproducible": true,
+      "version_basis": "matrix affected range: < 26.4.19; >= 26.5.0, < 26.6.10; >= 26.7.0, < 26.8.3; vulnerable 26.8.2 and patched 26.8.3: lab-pinned builds documented in research/cve/cve-2026-127227-lab.md; patched 26.8.3 published after the pinned registry snapshot; image tags pinned from the 2026-11-26 quay.io/keycloak/keycloak snapshot.",
+      "non_reproducible_reason": null,
+      "non_reproducible_bucket": null,
+      "docker": {
+        "compose_file": "docker-compose.yml",
+        "vulnerable": {
+          "image": "quay.io/keycloak/keycloak",
+          "version": "26.8.2",
+          "port": 8080
+        },
+        "patched": {
+          "image": "quay.io/keycloak/keycloak",
+          "version": "26.8.3",
+          "port": 8081
+        }
+      },
+      "requirements": {
+        "admin": false,
+        "user": true,
+        "self_registration": false,
+        "notes": "The attacker needs their own valid account at an enabled external identity provider that is linked to a local user of the target realm; the victim's password/MFA and interaction are never used. Forgot password must be enabled for the lab-measured variant A path."
+      },
+      "detection": {
+        "modules": [
+          "core-cve-database",
+          "core-cve-2026-127227"
+        ],
+        "active_check_modules": [
+          "core-cve-2026-127227"
+        ],
+        "command": "./bin/keyclohack cve CVE-2026-127227 -u <target> --json --admin-user admin --admin-password admin",
+        "vulnerable_expect": "finding",
+        "patched_expect": "no_finding",
+        "safe": true,
+        "lab_verified": true,
+        "notes": "Safe detection only: version correlation and/or the matrix dedicated safe check; no exploit payload is sent and no account state is changed. Matrix dedicated module(s): core-cve-2026-127227. Requires an authenticated user context for manual confirmation; --self creates a temporary user (state-changing) and must not be used outside a disposable lab. The lab command passes the disposable lab's bootstrap admin credentials so version fingerprinting is deterministic; this is not an access requirement for exploiting the CVE. On a real target, unauthenticated version fingerprinting is best-effort and may return unknown. Lab verified: The supplied dinosn PoC confirmed the takeover on Keycloak 26.8.2 (token subject = victim, userinfo match) and was refused on 26.8.3 (victim-submission POST 400, no code from the parked completion URL); keyclohack core-cve-2026-127227 returned CRITICAL/certain on 26.8.2 and stayed silent on 26.8.3. No victim password was submitted."
+      },
+      "coverage": {
+        "status": "runnable",
+        "runnable": true,
+        "runnable_command": "./bin/keyclohack cve CVE-2026-127227 -u <target> --json --admin-user admin --admin-password admin",
+        "active_check": true,
+        "negative_control": true,
         "automated_vulnerable_expectation": true,
         "lab_validation": "not yet validated",
         "lab_validation_source": null,
